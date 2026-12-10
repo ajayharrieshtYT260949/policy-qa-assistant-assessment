@@ -1,0 +1,29 @@
+{
+  "total_saved_answers": 15,
+  "answerable_questions": 12,
+  "evaluation_workers": 1,
+  "timeout_seconds": 300,
+  "max_retries": 2,
+  "metrics": {
+    "faithfulness": {
+      "successful": 12,
+      "missing": 0,
+      "mean": 0.8472
+    },
+    "answer_relevancy": {
+      "successful": 12,
+      "missing": 0,
+      "mean": 0.7647
+    },
+    "context_precision": {
+      "successful": 12,
+      "missing": 0,
+      "mean": 1.0
+    },
+    "context_recall": {
+      "successful": 12,
+      "missing": 0,
+      "mean": 1.0
+    }
+  }
+}
