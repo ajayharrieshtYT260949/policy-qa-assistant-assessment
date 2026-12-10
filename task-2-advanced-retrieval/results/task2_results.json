@@ -1,0 +1,378 @@
+{
+    "task": "Task 2 - Advanced Retrieval",
+    "corpus_chunks": 40,
+    "task2_collection": "company_policies_task2",
+    "questions": [
+        {
+            "question": "How many casual leave days do employees receive?",
+            "expected_section": "3. Casual Leave",
+            "expected_source": "leave_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "What are the remote work core hours?",
+            "expected_section": "2. Working Hours",
+            "expected_source": "remote_work_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "What is the expense reimbursement submission deadline?",
+            "expected_section": "2. Submission Deadline",
+            "expected_source": "expense_reimbursement_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "What does the remote work policy say about VPN?",
+            "expected_section": "3. Security",
+            "expected_source": "remote_work_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "What are the acceptable use rules for company devices?",
+            "expected_section": "1. Company Devices",
+            "expected_source": "acceptable_use_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "What should employees do before booking business travel?",
+            "expected_section": "1. Travel Approval",
+            "expected_source": "travel_policy.txt",
+            "type": "exact"
+        },
+        {
+            "question": "How much time off can an employee take when ill?",
+            "expected_section": "2. Sick Leave",
+            "expected_source": "leave_policy.txt",
+            "type": "meaning"
+        },
+        {
+            "question": "During which part of the day must remote employees be reachable?",
+            "expected_section": "2. Working Hours",
+            "expected_source": "remote_work_policy.txt",
+            "type": "meaning"
+        },
+        {
+            "question": "What proof must employees attach to every expense claim?",
+            "expected_section": "3. Supporting Documents",
+            "expected_source": "expense_reimbursement_policy.txt",
+            "type": "meaning"
+        },
+        {
+            "question": "How should staff protect their login credentials and accounts?",
+            "expected_section": "1. Password Security",
+            "expected_source": "information_security_policy.txt",
+            "type": "meaning"
+        },
+        {
+            "question": "Can staff install applications on their work computers without permission?",
+            "expected_section": "2. Software Installation",
+            "expected_source": "acceptable_use_policy.txt",
+            "type": "meaning"
+        },
+        {
+            "question": "What behavior is expected when interacting with colleagues?",
+            "expected_section": "1. Professional Behaviour",
+            "expected_source": "employee_conduct_policy.txt",
+            "type": "meaning"
+        }
+    ],
+    "metrics": {
+        "bm25": {
+            "hits_at_3": 11,
+            "total_questions": 12,
+            "hit_at_3": 0.9167
+        },
+        "vector": {
+            "hits_at_3": 12,
+            "total_questions": 12,
+            "hit_at_3": 1.0
+        },
+        "hybrid": {
+            "hits_at_3": 11,
+            "total_questions": 12,
+            "hit_at_3": 0.9167
+        },
+        "rewritten": {
+            "hits_at_3": 12,
+            "total_questions": 12,
+            "hit_at_3": 1.0
+        }
+    },
+    "reranking": [
+        {
+            "question": "How many casual leave days do employees receive?",
+            "expected_source": "leave_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "leave_policy.txt",
+                "leave_policy.txt",
+                "leave_policy.txt",
+                "expense_reimbursement_policy.txt",
+                "leave_policy.txt"
+            ]
+        },
+        {
+            "question": "What are the remote work core hours?",
+            "expected_source": "remote_work_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "remote_work_policy.txt",
+                "legacy_remote_work_policy_2023.txt",
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "remote_work_policy.txt"
+            ]
+        },
+        {
+            "question": "What is the expense reimbursement submission deadline?",
+            "expected_source": "expense_reimbursement_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "expense_reimbursement_policy.txt",
+                "expense_reimbursement_policy.txt",
+                "expense_reimbursement_policy.txt",
+                "travel_policy.txt",
+                "expense_reimbursement_policy.txt"
+            ]
+        },
+        {
+            "question": "What does the remote work policy say about VPN?",
+            "expected_source": "remote_work_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "legacy_remote_work_policy_2023.txt"
+            ]
+        },
+        {
+            "question": "What are the acceptable use rules for company devices?",
+            "expected_source": "acceptable_use_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "acceptable_use_policy.txt",
+                "acceptable_use_policy.txt",
+                "it_support_policy.txt",
+                "remote_work_policy.txt",
+                "acceptable_use_policy.txt"
+            ]
+        },
+        {
+            "question": "What should employees do before booking business travel?",
+            "expected_source": "travel_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "travel_policy.txt",
+                "travel_policy.txt",
+                "employee_conduct_policy.txt",
+                "leave_policy.txt",
+                "travel_policy.txt"
+            ]
+        },
+        {
+            "question": "How much time off can an employee take when ill?",
+            "expected_source": "leave_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "leave_policy.txt",
+                "leave_policy.txt",
+                "leave_policy.txt",
+                "remote_work_policy.txt",
+                "expense_reimbursement_policy.txt"
+            ]
+        },
+        {
+            "question": "During which part of the day must remote employees be reachable?",
+            "expected_source": "remote_work_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "remote_work_policy.txt",
+                "legacy_remote_work_policy_2023.txt",
+                "remote_work_policy.txt"
+            ]
+        },
+        {
+            "question": "What proof must employees attach to every expense claim?",
+            "expected_source": "expense_reimbursement_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "expense_reimbursement_policy.txt",
+                "expense_reimbursement_policy.txt",
+                "travel_policy.txt",
+                "employee_conduct_policy.txt",
+                "employee_conduct_policy.txt"
+            ]
+        },
+        {
+            "question": "How should staff protect their login credentials and accounts?",
+            "expected_source": "information_security_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "information_security_policy.txt",
+                "employee_conduct_policy.txt",
+                "it_support_policy.txt",
+                "information_security_policy.txt",
+                "remote_work_policy.txt"
+            ]
+        },
+        {
+            "question": "Can staff install applications on their work computers without permission?",
+            "expected_source": "acceptable_use_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "acceptable_use_policy.txt",
+                "remote_work_policy.txt",
+                "it_support_policy.txt",
+                "leave_policy.txt",
+                "acceptable_use_policy.txt"
+            ]
+        },
+        {
+            "question": "What behavior is expected when interacting with colleagues?",
+            "expected_source": "employee_conduct_policy.txt",
+            "candidate_count": 41,
+            "correct_source_rank_before": 1,
+            "correct_source_rank_after": 1,
+            "top_5_sources": [
+                "employee_conduct_policy.txt",
+                "employee_conduct_policy.txt",
+                "it_support_policy.txt",
+                "leave_policy.txt",
+                "remote_work_policy.txt"
+            ]
+        }
+    ],
+    "latency": [
+        {
+            "question": "How many casual leave days do employees receive?",
+            "bm25_ms": 0.44,
+            "vector_ms": 2088.25,
+            "rewritten_ms": 8475.37
+        },
+        {
+            "question": "What are the remote work core hours?",
+            "bm25_ms": 0.35,
+            "vector_ms": 2099.35,
+            "rewritten_ms": 8390.55
+        },
+        {
+            "question": "What is the expense reimbursement submission deadline?",
+            "bm25_ms": 0.38,
+            "vector_ms": 2097.5,
+            "rewritten_ms": 8415.02
+        },
+        {
+            "question": "What does the remote work policy say about VPN?",
+            "bm25_ms": 0.43,
+            "vector_ms": 2099.7,
+            "rewritten_ms": 8452.22
+        },
+        {
+            "question": "What are the acceptable use rules for company devices?",
+            "bm25_ms": 0.44,
+            "vector_ms": 2155.16,
+            "rewritten_ms": 8497.45
+        },
+        {
+            "question": "What should employees do before booking business travel?",
+            "bm25_ms": 0.41,
+            "vector_ms": 2098.43,
+            "rewritten_ms": 8427.19
+        },
+        {
+            "question": "How much time off can an employee take when ill?",
+            "bm25_ms": 0.46,
+            "vector_ms": 2090.67,
+            "rewritten_ms": 8448.97
+        },
+        {
+            "question": "During which part of the day must remote employees be reachable?",
+            "bm25_ms": 0.49,
+            "vector_ms": 2124.91,
+            "rewritten_ms": 8440.06
+        },
+        {
+            "question": "What proof must employees attach to every expense claim?",
+            "bm25_ms": 0.43,
+            "vector_ms": 2091.72,
+            "rewritten_ms": 8419.98
+        },
+        {
+            "question": "How should staff protect their login credentials and accounts?",
+            "bm25_ms": 0.47,
+            "vector_ms": 2085.5,
+            "rewritten_ms": 8443.73
+        },
+        {
+            "question": "Can staff install applications on their work computers without permission?",
+            "bm25_ms": 0.44,
+            "vector_ms": 2136.35,
+            "rewritten_ms": 8434.81
+        },
+        {
+            "question": "What behavior is expected when interacting with colleagues?",
+            "bm25_ms": 0.38,
+            "vector_ms": 2091.83,
+            "rewritten_ms": 8454.08
+        }
+    ],
+    "metadata_filter": {
+        "question": "What are the remote work hours?",
+        "filter": {
+            "department": "HR",
+            "year": 2026
+        },
+        "unfiltered_sources": [
+            "legacy_remote_work_policy_2023.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt"
+        ],
+        "filtered_sources": [
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "remote_work_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt",
+            "leave_policy.txt"
+        ],
+        "outdated_policy_before_filter": true,
+        "outdated_policy_after_filter": false
+    }
+}
