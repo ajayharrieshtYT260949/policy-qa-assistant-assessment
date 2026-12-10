@@ -265,15 +265,18 @@ Answer:"""
 
         return response.json()["message"]["content"].strip()
 
+
     def enforce_grounding(self, answer, chunks):
         """
         Enforce safe production output.
 
         - Normalize unsupported/negative answers to the exact unknown string.
         - Reject citations that do not match retrieved source/page pairs.
-        - Require lexical evidence coverage for the answer.
-        - Add a citation only when a retrieved chunk supports the answer.
+        - Combine evidence chunks only when they share the same source and page.
+        - Require lexical evidence coverage for the complete answer.
+        - Add a citation only when retrieved evidence supports the answer.
         """
+
         if self.is_unknown_answer(answer):
             return UNKNOWN_ANSWER
 
@@ -282,25 +285,56 @@ Answer:"""
         if citation_report["invalid_citations"]:
             return UNKNOWN_ANSWER
 
+        # Group chunks by their source and page.
+        # This allows multiple chunks from the same page to support
+        # different parts of one answer without mixing unrelated sources.
+        def group_chunks_by_source_page(selected_chunks):
+            grouped = {}
+
+            for chunk in selected_chunks:
+                key = (
+                    chunk["source"],
+                    int(chunk["page"]),
+                )
+
+                grouped.setdefault(key, []).append(chunk["text"])
+
+            combined_groups = []
+
+            for (source, page), texts in grouped.items():
+                combined_groups.append({
+                    "source": source,
+                    "page": page,
+                    "text": " ".join(texts),
+                })
+
+            return combined_groups
+
         citations = citation_report["citations"]
 
         if citations:
-            cited_chunks = [
-                chunk
-                for chunk in chunks
-                if any(
-                    citation["source"] == chunk["source"]
-                    and citation["page"] == int(chunk["page"])
-                    for citation in citations
-                )
-            ]
+            cited_groups = []
 
-            if not cited_chunks:
+            for citation in citations:
+                matching_chunks = [
+                    chunk
+                    for chunk in chunks
+                    if (
+                        citation["source"] == chunk["source"]
+                        and citation["page"] == int(chunk["page"])
+                    )
+                ]
+
+                cited_groups.extend(
+                    group_chunks_by_source_page(matching_chunks)
+                )
+
+            if not cited_groups:
                 return UNKNOWN_ANSWER
 
             best_coverage = max(
-                self.evidence_coverage(answer, chunk)
-                for chunk in cited_chunks
+                self.evidence_coverage(answer, group)
+                for group in cited_groups
             )
 
             if best_coverage < 0.50:
@@ -308,25 +342,28 @@ Answer:"""
 
             return answer
 
-        # The model omitted citations. Find evidence before adding one.
-        ranked_chunks = sorted(
-            chunks,
-            key=lambda chunk: self.evidence_coverage(answer, chunk),
+        # The model omitted citations.
+        # Find the strongest supporting source/page group.
+        grouped_chunks = group_chunks_by_source_page(chunks)
+
+        if not grouped_chunks:
+            return UNKNOWN_ANSWER
+
+        ranked_groups = sorted(
+            grouped_chunks,
+            key=lambda group: self.evidence_coverage(answer, group),
             reverse=True,
         )
 
-        if not ranked_chunks:
-            return UNKNOWN_ANSWER
-
-        best_chunk = ranked_chunks[0]
-        best_coverage = self.evidence_coverage(answer, best_chunk)
+        best_group = ranked_groups[0]
+        best_coverage = self.evidence_coverage(answer, best_group)
 
         if best_coverage < 0.50:
             return UNKNOWN_ANSWER
 
         citation = (
-            f"[Source: {best_chunk['source']}, "
-            f"Page {int(best_chunk['page'])}]"
+            f"[Source: {best_group['source']}, "
+            f"Page {best_group['page']}]"
         )
 
         return f"{answer.rstrip()} {citation}"

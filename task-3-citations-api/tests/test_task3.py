@@ -251,6 +251,37 @@ def test_grounding_adds_citation_when_evidence_supports_answer():
         "[Source: leave_policy.txt, Page 1]"
     )
 
+def test_grounding_combines_evidence_from_same_source_and_page():
+    pipeline = CitationPipeline(rag=FakeRAG([sample_chunk()]))
+
+    first_chunk = sample_chunk()
+    first_chunk["text"] = (
+        "Suspected security incidents must be reported "
+        "to the IT security team immediately."
+    )
+
+    second_chunk = sample_chunk()
+    second_chunk["text"] = (
+        "Sensitive company information must only be stored "
+        "in approved company systems."
+    )
+
+    answer = (
+        "Suspected security incidents must be reported "
+        "to the IT security team immediately, and sensitive "
+        "company information must only be stored in approved "
+        "company systems."
+    )
+
+    result = pipeline.enforce_grounding(
+        answer,
+        [first_chunk, second_chunk],
+    )
+
+    assert result.endswith(
+        "[Source: leave_policy.txt, Page 1]"
+    )
+
 
 def test_grounding_rejects_unsupported_claim():
     pipeline = CitationPipeline(rag=FakeRAG([sample_chunk()]))
