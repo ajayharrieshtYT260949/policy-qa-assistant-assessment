@@ -1,0 +1,15 @@
+﻿TITLE: Employee Code of Conduct
+DEPARTMENT: HR
+YEAR: 2026
+
+1. Professional Behaviour
+Employees must treat colleagues, customers, and business partners respectfully.
+
+2. Confidentiality
+Employees must not disclose confidential company or customer information to unauthorized persons.
+
+3. Conflicts of Interest
+Employees must disclose personal or financial interests that could influence their professional decisions.
+
+4. Reporting
+Policy violations should be reported to HR or the designated compliance officer.

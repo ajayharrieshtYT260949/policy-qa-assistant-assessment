@@ -1,0 +1,15 @@
+﻿TITLE: Expense Reimbursement Policy
+DEPARTMENT: FINANCE
+YEAR: 2026
+
+1. Eligible Expenses
+Reasonable business travel, accommodation, and meal expenses may qualify for reimbursement.
+
+2. Submission Deadline
+Employees must submit expense claims within 30 calendar days of the expense date.
+
+3. Supporting Documents
+Original receipts or valid digital receipts must be attached to every expense claim.
+
+4. Approval
+The reporting manager must approve the claim before Finance processes reimbursement.

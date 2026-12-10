@@ -1,0 +1,15 @@
+﻿TITLE: Employee Leave Policy
+DEPARTMENT: HR
+YEAR: 2026
+
+1. Annual Leave
+Full-time employees receive 20 days of paid annual leave per calendar year.
+
+2. Sick Leave
+Employees receive 10 days of paid sick leave per calendar year. A medical certificate may be requested for absences exceeding two consecutive working days.
+
+3. Casual Leave
+Employees receive 6 days of casual leave per calendar year. Casual leave should normally be requested at least one working day in advance.
+
+4. Approval
+All leave requests must be submitted through the HR portal and approved by the employee's reporting manager before the leave begins.

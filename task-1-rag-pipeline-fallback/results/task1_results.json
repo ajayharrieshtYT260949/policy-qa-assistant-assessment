@@ -1,0 +1,36 @@
+﻿{
+  "task": "Task 1 - RAG Pipeline and Fallback",
+  "status": "completed",
+  "documents_indexed": 8,
+  "chunks_created": 40,
+  "qdrant_points_stored": 40,
+  "embedding_model": "nomic-embed-text:latest",
+  "embedding_dimensions": 768,
+  "llm_model": "qwen2.5:1.5b",
+  "vector_database": "Qdrant local",
+  "idempotency": {
+    "runs": 2,
+    "first_run_points": 40,
+    "second_run_points": 40,
+    "passed": true
+  },
+  "retrieval_evaluation": {
+    "answerable_questions": 6,
+    "answerable_passed": 6,
+    "unanswerable_questions": 4,
+    "unanswerable_refused": 4,
+    "fallback_threshold": 0.6
+  },
+  "context_budget": {
+    "token_limit": 100,
+    "k_2_tokens": 73,
+    "k_5_tokens": 100,
+    "k_10_tokens": 100,
+    "passed": true
+  },
+  "fallback_llm_call_blocked": true,
+  "automated_tests": {
+    "passed": 5,
+    "failed": 0
+  }
+}

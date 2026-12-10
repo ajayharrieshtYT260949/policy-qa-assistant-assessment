@@ -1,0 +1,15 @@
+﻿TITLE: Acceptable Use of Technology Policy
+DEPARTMENT: IT
+YEAR: 2026
+
+1. Company Devices
+Company devices must primarily be used for authorized business activities.
+
+2. Software Installation
+Employees must obtain IT approval before installing unapproved software.
+
+3. Internet Usage
+Employees must not use company networks to access illegal or malicious websites.
+
+4. Monitoring
+The company may monitor usage of its systems in accordance with applicable laws and internal procedures.

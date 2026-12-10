@@ -1,0 +1,30 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+
+# Local vector database
+.qdrant/
+*.sqlite
+*.db
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Generated caches
+.cache/
+embedding_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

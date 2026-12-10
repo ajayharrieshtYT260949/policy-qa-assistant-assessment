@@ -1,0 +1,17 @@
+requests
+numpy
+pandas
+rank-bm25
+sentence-transformers
+qdrant-client
+pymupdf
+python-docx
+fastapi
+uvicorn
+python-multipart
+pydantic
+pytest
+httpx
+ragas
+datasets
+tiktoken

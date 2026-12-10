@@ -1,0 +1,15 @@
+﻿TITLE: Information Security Policy
+DEPARTMENT: IT
+YEAR: 2026
+
+1. Password Security
+Employees must use strong passwords and must never share their passwords with others.
+
+2. Multi-Factor Authentication
+Multi-factor authentication must be enabled for all supported company accounts.
+
+3. Data Protection
+Sensitive company information must only be stored in approved company systems.
+
+4. Incident Reporting
+Suspected security incidents must be reported to the IT security team immediately.

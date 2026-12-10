@@ -1,0 +1,15 @@
+﻿TITLE: IT Support and Equipment Policy
+DEPARTMENT: IT
+YEAR: 2026
+
+1. Support Requests
+Employees must report technical problems through the official IT helpdesk.
+
+2. Response Times
+Critical incidents affecting business operations receive priority handling.
+
+3. Equipment
+Company laptops and other equipment remain company property and must be returned when employment ends.
+
+4. Lost Devices
+Lost or stolen company devices must be reported to IT immediately.

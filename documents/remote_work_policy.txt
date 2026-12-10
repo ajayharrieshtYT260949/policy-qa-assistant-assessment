@@ -1,0 +1,15 @@
+﻿TITLE: Remote Work Policy
+DEPARTMENT: HR
+YEAR: 2026
+
+1. Eligibility
+Employees may request remote work after completing their probation period, subject to manager approval.
+
+2. Working Hours
+Remote employees must remain available during core working hours from 10:00 AM to 4:00 PM.
+
+3. Security
+Employees must use the company VPN when accessing internal systems remotely.
+
+4. Approval
+Remote work arrangements must be approved by the reporting manager and recorded by HR.
