@@ -1,0 +1,663 @@
+{
+  "task": "Task 3 - Citation-Aware Policy Q&A API",
+  "model": "qwen2.5:1.5b",
+  "embedding_model": "nomic-embed-text:latest",
+  "question_count": 10,
+  "answerable_questions": 7,
+  "unanswerable_questions": 3,
+  "prompt_comparison": {
+    "basic": {
+      "total_questions": 10,
+      "unknown_answers": 0,
+      "answers_with_citations": 0,
+      "missing_citations": 10,
+      "invalid_citations": 0,
+      "answers_with_all_citations_valid": 0
+    },
+    "context_only": {
+      "total_questions": 10,
+      "unknown_answers": 3,
+      "answers_with_citations": 0,
+      "missing_citations": 10,
+      "invalid_citations": 0,
+      "answers_with_all_citations_valid": 0
+    },
+    "strict_citations": {
+      "total_questions": 10,
+      "unknown_answers": 3,
+      "answers_with_citations": 2,
+      "missing_citations": 8,
+      "invalid_citations": 0,
+      "answers_with_all_citations_valid": 2
+    }
+  },
+  "question_results": [
+    {
+      "id": "Q01",
+      "question": "How many paid annual leave days do full-time employees receive?",
+      "answerable": true,
+      "expected_answer": "20 days",
+      "expected_source": "leave_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.9058
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7851
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.742
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.6331
+        }
+      ],
+      "retrieval_ms": 3147.54,
+      "prompts": {
+        "basic": {
+          "answer": "Full-time employees receive 20 days of paid annual leave per calendar year.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "20 days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "20 days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q02",
+      "question": "How many paid sick leave days are provided each year?",
+      "answerable": true,
+      "expected_answer": "10 days",
+      "expected_source": "leave_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.8313
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7436
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7165
+        }
+      ],
+      "retrieval_ms": 2107.55,
+      "prompts": {
+        "basic": {
+          "answer": "10 paid sick leave days are provided each year.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "10 days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "10 days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q03",
+      "question": "What security connection must employees use when accessing internal systems remotely?",
+      "answerable": true,
+      "expected_answer": "company VPN",
+      "expected_source": "remote_work_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.8317
+        },
+        {
+          "source": "information_security_policy.txt",
+          "page": 1,
+          "score": 0.68
+        },
+        {
+          "source": "acceptable_use_policy.txt",
+          "page": 1,
+          "score": 0.6743
+        },
+        {
+          "source": "acceptable_use_policy.txt",
+          "page": 1,
+          "score": 0.659
+        }
+      ],
+      "retrieval_ms": 2092.04,
+      "prompts": {
+        "basic": {
+          "answer": "Employees must use the company VPN when accessing internal systems remotely.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "Employees must use the company VPN when accessing internal systems remotely.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "Employees must use the company VPN when accessing internal systems remotely. [Source: remote_work_policy.txt, Page 1]",
+          "returned_unknown": false,
+          "citations": [
+            {
+              "source": "remote_work_policy.txt",
+              "page": 1
+            }
+          ],
+          "valid_citations": [
+            {
+              "source": "remote_work_policy.txt",
+              "page": 1
+            }
+          ],
+          "invalid_citations": [],
+          "missing_citation": false,
+          "all_citations_valid": true
+        }
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "How many calendar days do employees have to submit expense claims?",
+      "answerable": true,
+      "expected_answer": "30 calendar days",
+      "expected_source": "expense_reimbursement_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "expense_reimbursement_policy.txt",
+          "page": 1,
+          "score": 0.8734
+        },
+        {
+          "source": "travel_policy.txt",
+          "page": 1,
+          "score": 0.7986
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7003
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.6907
+        }
+      ],
+      "retrieval_ms": 2114.31,
+      "prompts": {
+        "basic": {
+          "answer": "Employees have 30 calendar days to submit expense claims.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "30 calendar days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "30 calendar days",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "What must employees do if a company device is lost or stolen?",
+      "answerable": true,
+      "expected_answer": "report it to IT immediately",
+      "expected_source": "it_support_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "it_support_policy.txt",
+          "page": 1,
+          "score": 0.8569
+        },
+        {
+          "source": "it_support_policy.txt",
+          "page": 1,
+          "score": 0.7216
+        },
+        {
+          "source": "acceptable_use_policy.txt",
+          "page": 1,
+          "score": 0.7146
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.6654
+        }
+      ],
+      "retrieval_ms": 2086.85,
+      "prompts": {
+        "basic": {
+          "answer": "If a company device is lost or stolen, employees must report it to IT immediately.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "Employees must report a lost or stolen company device to IT immediately.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "Employees must report lost or stolen company devices to IT immediately.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q06",
+      "question": "What should employees disclose if their personal interests could affect work decisions?",
+      "answerable": true,
+      "expected_answer": "conflicts of interest",
+      "expected_source": "employee_conduct_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "employee_conduct_policy.txt",
+          "page": 1,
+          "score": 0.8474
+        },
+        {
+          "source": "employee_conduct_policy.txt",
+          "page": 1,
+          "score": 0.7365
+        },
+        {
+          "source": "information_security_policy.txt",
+          "page": 1,
+          "score": 0.6334
+        },
+        {
+          "source": "information_security_policy.txt",
+          "page": 1,
+          "score": 0.6142
+        }
+      ],
+      "retrieval_ms": 2092.47,
+      "prompts": {
+        "basic": {
+          "answer": "Employees should disclose personal or financial interests that could influence their professional decisions.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "Employees must disclose personal or financial interests that could influence their professional decisions.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "Employees must disclose personal or financial interests that could influence their professional decisions. [Source: employee_conduct_policy.txt, Page 1]",
+          "returned_unknown": false,
+          "citations": [
+            {
+              "source": "employee_conduct_policy.txt",
+              "page": 1
+            }
+          ],
+          "valid_citations": [
+            {
+              "source": "employee_conduct_policy.txt",
+              "page": 1
+            }
+          ],
+          "invalid_citations": [],
+          "missing_citation": false,
+          "all_citations_valid": true
+        }
+      }
+    },
+    {
+      "id": "Q07",
+      "question": "When can employees request remote work?",
+      "answerable": true,
+      "expected_answer": "after completing their probation period",
+      "expected_source": "remote_work_policy.txt",
+      "retrieved_sources": [
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.8055
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.7662
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.7198
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.6796
+        }
+      ],
+      "retrieval_ms": 2092.88,
+      "prompts": {
+        "basic": {
+          "answer": "Employees may request remote work after completing their probation period, subject to manager approval.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "Employees may request remote work after completing their probation period, subject to manager approval.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "Employees may request remote work after completing their probation period, subject to manager approval.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q08",
+      "question": "How many paid parental leave days does the company provide?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_source": null,
+      "retrieved_sources": [
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7209
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7177
+        },
+        {
+          "source": "leave_policy.txt",
+          "page": 1,
+          "score": 0.7047
+        }
+      ],
+      "retrieval_ms": 2089.18,
+      "prompts": {
+        "basic": {
+          "answer": "The company does not provide any paid parental leave days according to the given policy.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q09",
+      "question": "What is the company's overtime payment rate for weekend work?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_source": null,
+      "retrieved_sources": [
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.6178
+        }
+      ],
+      "retrieval_ms": 2105.0,
+      "prompts": {
+        "basic": {
+          "answer": "The company's policy does not specify any overtime payment rate for weekend work. Therefore, the answer is that there is no information provided about the overtime payment rate for weekend work.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    },
+    {
+      "id": "Q10",
+      "question": "What is the monthly internet reimbursement amount for remote employees?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_source": null,
+      "retrieved_sources": [
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.6514
+        },
+        {
+          "source": "expense_reimbursement_policy.txt",
+          "page": 1,
+          "score": 0.6488
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.648
+        },
+        {
+          "source": "remote_work_policy.txt",
+          "page": 1,
+          "score": 0.6189
+        }
+      ],
+      "retrieval_ms": 2141.65,
+      "prompts": {
+        "basic": {
+          "answer": "The context provided does not specify a monthly internet reimbursement amount for remote employees. The policy mentions that \"reasonable business travel, accommodation, and meal expenses may qualify for reimbursement,\" but it does not provide a specific amount for internet expenses.",
+          "returned_unknown": false,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "context_only": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        },
+        "strict_citations": {
+          "answer": "I don't have information on that.",
+          "returned_unknown": true,
+          "citations": [],
+          "valid_citations": [],
+          "invalid_citations": [],
+          "missing_citation": true,
+          "all_citations_valid": false
+        }
+      }
+    }
+  ],
+  "manual_faithfulness_review": [
+    {
+      "question_id": "Q01",
+      "question": "How many paid annual leave days do full-time employees receive?",
+      "answer": "20 days",
+      "faithfulness_score_0_to_1": 1.0,
+      "review_status": "completed",
+      "review_notes": "Correct. The leave policy states that full-time employees receive 20 paid annual leave days per calendar year."
+    },
+    {
+      "question_id": "Q02",
+      "question": "How many paid sick leave days are provided each year?",
+      "answer": "10 days",
+      "faithfulness_score_0_to_1": 1.0,
+      "review_status": "completed",
+      "review_notes": "Correct. The leave policy states that employees receive 10 paid sick leave days per year."
+    },
+    {
+      "question_id": "Q03",
+      "question": "What security connection must employees use when accessing internal systems remotely?",
+      "answer": "Employees must use the company VPN when accessing internal systems remotely. [Source: remote_work_policy.txt, Page 1]",
+      "faithfulness_score_0_to_1": 1.0,
+      "review_status": "completed",
+      "review_notes": "Correct. The remote work policy requires employees to use the company VPN for remote access to internal systems."
+    },
+    {
+      "question_id": "Q04",
+      "question": "How many calendar days do employees have to submit expense claims?",
+      "answer": "30 calendar days",
+      "faithfulness_score_0_to_1": 1.0,
+      "review_status": "completed",
+      "review_notes": "Correct. The expense reimbursement policy requires claims within 30 calendar days of the expense date."
+    },
+    {
+      "question_id": "Q05",
+      "question": "What must employees do if a company device is lost or stolen?",
+      "answer": "Employees must report lost or stolen company devices to IT immediately.",
+      "faithfulness_score_0_to_1": 1.0,
+      "review_status": "completed",
+      "review_notes": "Correct. The IT support policy requires lost or stolen company devices to be reported to IT immediately."
+    }
+  ]
+}
